@@ -109,4 +109,106 @@ Este proyecto está bajo la Licencia MIT.
     },
   },
 ])
+
+# 🏌️ Asistente de Golf para Principiantes
+
+Una aplicación web interactiva que ayuda a los jugadores de golf principiantes a elegir el palo adecuado según la distancia, el terreno, la elevación y su estado emocional, e incluye un modo de conocimiento especializado en golf (reglas, historia, tours, jugadores, equipamiento) usando Gemini.
+
+---
+
+## 🚀 Características
+
+- Interfaz de chat intuitiva y fácil de usar (React).
+- **Modo juego**:
+  - Recomendaciones de palos basadas en distancia, unidad, terreno y elevación.
+  - Capa emocional opcional con mensajes motivacionales.
+  - Procesamiento de lenguaje natural para entender consultas en español.
+- **Modo conocimiento**:
+  - Respuestas sobre historia del golf, reglas R&A/USGA, equipamiento, tours y jugadores.
+  - Uso de la API de Gemini (Google AI) con guardrails para limitar el contexto SOLO a golf.
+- Diseño responsivo que funciona en dispositivos móviles y escritorio.
+- Arquitectura ligera: Flask + NLP clásico (spaCy, heurísticas, Word2Vec opcional) + Gemini.
+
+---
+
+## 🛠️ Requisitos previos
+
+### Software
+
+- **Python 3.10+** (recomendado 3.10 o 3.11)
+- **Node.js 18+** y **npm**
+- Git (opcional, pero recomendado)
+
+### Cuenta y API Key de Google (Gemini)
+
+1. Ir a **Google AI Studio** o **Google Cloud Console**.
+2. Activar la **Generative Language API** para tu proyecto.
+3. Crear una **API Key**.
+4. Guardar la clave (se usará en [backend/.env](cci:7://file:///Proyectos/golf-assistant/backend/.env:0:0-0:0)).
+
+---
+
+## 📂 Estructura del proyecto
+
+- `backend/`
+  - [app.py](cci:7://file:///d:/Proyectos/golf-assistant/backend/app.py:0:0-0:0)  
+    Servidor Flask (API REST). Maneja:
+    - Endpoints del modo juego (`/api/recommend`, `/api/unit`, `/api/emo`, `/api/greet`, `/api/health`).
+    - Endpoint del modo conocimiento (`/api/llm/chat`) que llama a Gemini.
+  - [golf_assistant.py](cci:7://file:///d:/Proyectos/golf-assistant/backend/golf_assistant.py:0:0-0:0)  
+    Lógica del **modo juego**:
+    - Extracción de distancia, unidad, terreno, elevación.
+    - Reglas de recomendación de palos.
+    - Manejo de contexto (distancia sin unidad → se pregunta unidad → se usa distancia pendiente).
+  - [nlp/nlp_utils.py](cci:7://file:///d:/Proyectos/golf-assistant/backend/nlp/nlp_utils.py:0:0-0:0)  
+    Capa NLP auxiliar:
+    - [analyze_sentiment](cci:1://file:///d:/Proyectos/golf-assistant/backend/nlp/nlp_utils.py:81:0-97:12): heurística + `pysentimiento` opcional (`NEG`, `NEU`, `POS`).
+    - [generate_motivational_snippet](cci:1://file:///d:/Proyectos/golf-assistant/backend/nlp/nlp_utils.py:99:0-156:32): genera frases breves motivacionales (T5 pequeño + plantillas).
+  - [semantics/embedding.py](cci:7://file:///d:/Proyectos/golf-assistant/backend/semantics/embedding.py:0:0-0:0)  
+    Embeddings de Word2Vec:
+    - Entrena/carga un modelo Word2Vec pequeño con un corpus temático de golf.
+    - Mapea tokens a conceptos (`fairway`, `rough`, `bunker`, `green`, `tee`) para robustecer la detección de terreno.
+  - `requirements.txt`  
+    Dependencias del backend (Flask, spaCy, gensim, python-dotenv, google-genai, etc.).
+  - [.env](cci:7://file:///Proyectos/golf-assistant/backend/.env:0:0-0:0)  
+    Variables de entorno (clave de Gemini, flags como `EMO_LAYER`).
+
+- `src/`
+  - [App.tsx](cci:7://file:///d:/Proyectos/golf-assistant/src/App.tsx:0:0-0:0)  
+    Componente raíz de React:
+    - Maneja mensajes, modo (`game` | `knowledge`), unidad (`yardas|metros|pies`), capa emocional.
+    - Llama al backend a través de `golfAssistantService`.
+  - `components/`  
+    Componentes de la UI: Header, ChatMessages, MessageInput, UnitBubble, EmotionBubble.
+  - [App.css](cci:7://file:///d:/Proyectos/golf-assistant/src/App.css:0:0-0:0) y CSS de componentes  
+    Tema visual:
+    - Modo juego: verdes suaves.
+    - Modo conocimiento: amarillos suaves.
+    - Degradados y foco extra cuando la capa emocional está activa.
+
+---
+
+## 🌱 Entornos: `venv` y [.env](cci:7://file:///Proyectos/golf-assistant/backend/.env:0:0-0:0)
+
+### `venv` – Entorno virtual de Python
+
+`venv` es una carpeta interna (`backend/venv/`) que contiene una instalación aislada de Python para este proyecto.
+
+Ventajas:
+
+- No ensucia la instalación global de Python.
+- Evita conflictos de versiones entre proyectos.
+- Aísla las dependencias del backend.
+
+**Creación y activación (Windows, PowerShell):**
+
+```bash
+cd backend
+python -m venv venv             # crear entorno virtual
+.\venv\Scripts\activate         # activar entorno
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+
+
 ```
