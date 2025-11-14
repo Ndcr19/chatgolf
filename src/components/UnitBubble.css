@@ -1,0 +1,90 @@
+.unit-bubble {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+}
+
+/* base */
+.unit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: filter .15s ease, background-color .15s ease;
+}
+
+/* modo juego: base verde */
+.app.mode-game .unit-toggle {
+  background: #2f855a;
+}
+.app.mode-game .unit-toggle:hover { background: #276749; }
+
+/* suavizar por unidad (pequeño cambio de tono) */
+.app.mode-game[data-unit="yardas"] .unit-toggle { background: #2f855a; }  /* verde estándar */
+.app.mode-game[data-unit="metros"] .unit-toggle { background: #2b807e; }  /* verdoso azulado sutil */
+.app.mode-game[data-unit="pies"]   .unit-toggle { background: #3b7a57; }  /* verde bosque suave */
+
+/* modo conocimiento: usa el acento amarillo como referencia */
+.app.mode-knowledge .unit-toggle {
+  background: #b7791f;
+}
+.app.mode-knowledge .unit-toggle:hover { background: #975a16; }
+
+/* foco emocional: aumenta contraste levemente en juego */
+.app.mode-game.emo-on .unit-toggle {
+  filter: saturate(1.05) brightness(1.02);
+}
+
+.unit-toggle .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.unit-toggle .label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* menú y botones con texto negro para visibilidad */
+.unit-menu {
+  margin-top: 8px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.unit-menu button {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #000; /* fuerza negro */
+}
+
+.unit-menu button:hover {
+  background: #f0f0f0;
+}
+
+@media (max-width: 640px) {
+  .unit-bubble {
+    right: 12px;
+    bottom: 12px;
+  }
+  .unit-toggle {
+    padding: 8px 12px;
+  }
+}

@@ -1,0 +1,13 @@
+flask==2.3.3
+flask-cors==4.0.0
+spacy==3.7.2
+python-dotenv==1.0.0
+gensim==4.3.2
+google-generativeai==0.7.2
+
+# Se quitaron dependencias pesadas por espacio (transformers/torch/pysentimiento).
+# La app funciona (recomendaciones + modo conocimiento Gemini). La capa emocional usará plantillas.
+
+# transformers==4.44.2
+# torch>=2.2.0
+# pysentimiento==0.7.3

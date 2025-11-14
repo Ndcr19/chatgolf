@@ -1,0 +1,108 @@
+/* Contenedor principal del input de mensaje */
+.message-input {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 1rem;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+/* Contenedor del input y botón */
+.input-container {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Estilos del campo de entrada */
+input[type="text"] {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #319795;
+  box-shadow: 0 0 0 1px #319795;
+}
+
+input[type="text"].disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  background-color: #f7fafc;
+}
+
+/* Estilos del botón de enviar */
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  background-color: #319795;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #2c7a7b;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #a0aec0;
+}
+
+/* Estilos para el ícono de enviar */
+.send-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Estilos para el indicador de carga */
+.loading .send-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Texto de ayuda */
+.hint {
+  font-size: 0.75rem;
+  color: #718096;
+  text-align: center;
+  margin-top: 0.5rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+  .message-input {
+    padding: 0.75rem;
+  }
+  
+  input[type="text"],
+  button {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .hint {
+    font-size: 0.6875rem;
+  }
+}

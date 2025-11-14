@@ -1,0 +1,78 @@
+/* Estilos para el componente Header */
+.header {
+  background-color: var(--header-bg);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+/* Opcionalmente armoniza el badge con el acento del tema */
+.unit-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 1.875rem; /* 30px */
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.header-subtitle {
+  font-size: 1rem; /* 16px */
+  opacity: 0.9;
+  text-align: center;
+  margin: 0;
+}
+
+.unit-indicator {
+  display: flex;
+  align-items: center;
+}
+
+.unit-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 1.5rem; /* 24px */
+  }
+  
+  .header-subtitle {
+    font-size: 0.875rem; /* 14px */
+  }
+  .unit-badge {
+    font-size: 0.8rem;
+  }
+}
